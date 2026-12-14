@@ -228,11 +228,11 @@ article td code{overflow-wrap:normal;white-space:nowrap}
 <li><strong>VS Code</strong> (optional), to open the lesson files and the output folder.</li>
 </ul>
 <h3 id="2-download-the-course-and-the-glue-image">2. Download the course and the Glue image</h3>
-<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">git clone https://github.com/sarutlaa/tinitiate-aws-glue.git
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">git clone -b pyspark-glue-docker-course https://github.com/jaykumsi/tinitiate-aws-glue.git
 cd tinitiate-aws-glue/pyspark-course
 docker pull public.ecr.aws/glue/aws-glue-libs:5
 </code></pre></div>
-<p>The image is about <strong>6.8 GB</strong>. Download it before class, on a good connection.</p>
+<p>The <code>-b pyspark-glue-docker-course</code> part picks the branch that holds this course. The image is about <strong>6.8 GB</strong>. Download it before class, on a good connection.</p>
 <h3 id="3-start-the-container">3. Start the container</h3>
 <p>The course folder holds a <code>compose.yaml</code> that starts the Glue image, mounts the course folder inside it at <code>/home/hadoop/workspace</code>, and opens port 4040 for the Spark UI.</p>
 <p><strong>Download:</strong> <a download href="pyspark-course/compose.yaml">compose.yaml</a></p>

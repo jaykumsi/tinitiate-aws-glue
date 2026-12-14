@@ -36,12 +36,12 @@ For each lesson:
 ### 2. Download the course and the Glue image
 
 ```bash
-git clone https://github.com/sarutlaa/tinitiate-aws-glue.git
+git clone -b pyspark-glue-docker-course https://github.com/jaykumsi/tinitiate-aws-glue.git
 cd tinitiate-aws-glue/pyspark-course
 docker pull public.ecr.aws/glue/aws-glue-libs:5
 ```
 
-The image is about **6.8 GB**. Download it before class, on a good connection.
+The `-b pyspark-glue-docker-course` part picks the branch that holds this course. The image is about **6.8 GB**. Download it before class, on a good connection.
 
 ### 3. Start the container
 
