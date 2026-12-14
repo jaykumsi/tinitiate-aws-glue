@@ -1,0 +1,66 @@
+
+========================================================================
+1. History of one key: encounter 4 changed twice
+========================================================================
++---+-----------------------+-----------+-------+------+----------------+
+|Op |ChangeTs               |EncounterID|Status |Charge|Note            |
++---+-----------------------+-----------+-------+------+----------------+
+|I  |1900-01-01 00:00:00.000|4          |Open   |NULL  |NULL            |
+|U  |2025-01-15 08:00:00.000|4          |Pending|160   |charge estimated|
+|U  |2025-01-15 09:00:00.000|4          |closed |175   |charge confirmed|
++---+-----------------------+-----------+-------+------+----------------+
+
++-----------+------+------+----------------+
+|EncounterID|Status|Charge|            Note|
++-----------+------+------+----------------+
+|          4|closed|   175|charge confirmed|
++-----------+------+------+----------------+
+
+
+========================================================================
+2. Apply the change set to all five tables
+========================================================================
+  patients       before   5   after   5
+  doctors        before   5   after   6
+  medications    before   5   after   5
+  encounters     before  12   after  13
+  prescriptions  before   5   after   5
+
+========================================================================
+3. What changed
+========================================================================
+Doctors (6 added, 3 is now Family Medicine):
++--------+----------+-------------+---------------+
+|DoctorID|DoctorName|LicenseNumber|      Specialty|
++--------+----------+-------------+---------------+
+|       1|  Doctor 1|        LIC-1|        General|
+|       2|  Doctor 2|        LIC-2|     Cardiology|
+|       3|  Doctor 3|        LIC-3|Family Medicine|
+|       4|  Doctor 4|        LIC-4|    Dermatology|
+|       5|  Doctor 5|        LIC-5|      Neurology|
+|       6|  Doctor 6|        LIC-6|     Pediatrics|
++--------+----------+-------------+---------------+
+
+Medications (6 added, 2 now costs 12.50, 5 deleted):
++------------+--------------------+--------------+--------+
+|MedicationID|      MedicationName|MedicationCode|UnitCost|
++------------+--------------------+--------------+--------+
+|           1|Training medicati...|         MED-1|       5|
+|           2|Training medicati...|         MED-2|   12.50|
+|           3|Training medicati...|         MED-3|      15|
+|           4|Training medicati...|         MED-4|      20|
+|           6|Training medicati...|         MED-6|   30.00|
++------------+--------------------+--------------+--------+
+
+
+========================================================================
+4. Check the totals against the data lake course
+========================================================================
+Row counts      : 5/6/5/13/5       (expected 5/6/5/13/5)
+Total charges   : 1965.00   (expected 1965.00)
+Medication cost : 102.50    (expected 102.50)
+
+========================================================================
+5. Write the current state (this is what Silver holds in the data lake course)
+========================================================================
+Written to output/19_current/<table>/

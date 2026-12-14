@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" font-family="Inter, Segoe UI, system-ui, sans-serif">
+<rect width="960" height="380" fill="#ffffff"/>
+<text x="40" y="30" font-size="16" font-weight="600" fill="#16161a">Rows in each of the 8 shuffle partitions (8,000,000 encounters, 90% for doctor 1)</text>
+<text x="40" y="56" font-size="14" font-weight="600" fill="#16161a">Hash on doctor_id</text>
+<line x1="80" x2="460" y1="320.0" y2="320.0" stroke="#e2e2de"/><text x="74" y="324.0" font-size="11" fill="#55565c" text-anchor="end">0M</text>
+<line x1="80" x2="460" y1="251.5" y2="251.5" stroke="#e2e2de"/><text x="74" y="255.5" font-size="11" fill="#55565c" text-anchor="end">2M</text>
+<line x1="80" x2="460" y1="183.0" y2="183.0" stroke="#e2e2de"/><text x="74" y="187.0" font-size="11" fill="#55565c" text-anchor="end">4M</text>
+<line x1="80" x2="460" y1="114.5" y2="114.5" stroke="#e2e2de"/><text x="74" y="118.5" font-size="11" fill="#55565c" text-anchor="end">6M</text>
+<path d="M82.0 320 V320.3 q0 -4 4 -4 H121.5 q4 0 4 4 V320 Z" fill="#257de0"><title>partition 0: 108,234 rows</title></path>
+<text x="103.8" y="336" font-size="11" fill="#55565c" text-anchor="middle">0</text>
+<path d="M129.5 320 V320.3 q0 -4 4 -4 H169.0 q4 0 4 4 V320 Z" fill="#257de0"><title>partition 1: 107,387 rows</title></path>
+<text x="151.2" y="336" font-size="11" fill="#55565c" text-anchor="middle">1</text>
+<path d="M177.0 320 V320.6 q0 -4 4 -4 H216.5 q4 0 4 4 V320 Z" fill="#257de0"><title>partition 2: 99,845 rows</title></path>
+<text x="198.8" y="336" font-size="11" fill="#55565c" text-anchor="middle">2</text>
+<path d="M224.5 320 V74.0 q0 -4 4 -4 H264.0 q4 0 4 4 V320 Z" fill="#257de0"><title>partition 3: 7,300,026 rows</title></path>
+<text x="246.2" y="336" font-size="11" fill="#55565c" text-anchor="middle">3</text>
+<path d="M272.0 320 V320.9 q0 -4 4 -4 H311.5 q4 0 4 4 V320 Z" fill="#257de0"><title>partition 4: 89,835 rows</title></path>
+<text x="293.8" y="336" font-size="11" fill="#55565c" text-anchor="middle">4</text>
+<path d="M319.5 320 V320.3 q0 -4 4 -4 H359.0 q4 0 4 4 V320 Z" fill="#257de0"><title>partition 5: 107,513 rows</title></path>
+<text x="341.2" y="336" font-size="11" fill="#55565c" text-anchor="middle">5</text>
+<path d="M367.0 320 V320.7 q0 -4 4 -4 H406.5 q4 0 4 4 V320 Z" fill="#257de0"><title>partition 6: 97,709 rows</title></path>
+<text x="388.8" y="336" font-size="11" fill="#55565c" text-anchor="middle">6</text>
+<path d="M414.5 320 V320.9 q0 -4 4 -4 H454.0 q4 0 4 4 V320 Z" fill="#257de0"><title>partition 7: 89,451 rows</title></path>
+<text x="436.2" y="336" font-size="11" fill="#55565c" text-anchor="middle">7</text>
+<text x="246.2" y="62.0" font-size="12" font-weight="600" fill="#16161a" text-anchor="middle">7.30M</text>
+<text x="270.0" y="356" font-size="12" fill="#55565c" text-anchor="middle">shuffle partition (= one task)</text>
+<text x="520" y="56" font-size="14" font-weight="600" fill="#16161a">Hash on (doctor_id, salt), 32 salts</text>
+<line x1="560" x2="940" y1="320.0" y2="320.0" stroke="#e2e2de"/><text x="554" y="324.0" font-size="11" fill="#55565c" text-anchor="end">0M</text>
+<line x1="560" x2="940" y1="251.5" y2="251.5" stroke="#e2e2de"/><text x="554" y="255.5" font-size="11" fill="#55565c" text-anchor="end">2M</text>
+<line x1="560" x2="940" y1="183.0" y2="183.0" stroke="#e2e2de"/><text x="554" y="187.0" font-size="11" fill="#55565c" text-anchor="end">4M</text>
+<line x1="560" x2="940" y1="114.5" y2="114.5" stroke="#e2e2de"/><text x="554" y="118.5" font-size="11" fill="#55565c" text-anchor="end">6M</text>
+<path d="M562.0 320 V320.6 q0 -4 4 -4 H601.5 q4 0 4 4 V320 Z" fill="#257de0"><title>partition 0: 100,298 rows</title></path>
+<text x="583.8" y="336" font-size="11" fill="#55565c" text-anchor="middle">0</text>
+<path d="M609.5 320 V282.1 q0 -4 4 -4 H649.0 q4 0 4 4 V320 Z" fill="#257de0"><title>partition 1: 1,222,401 rows</title></path>
+<text x="631.2" y="336" font-size="11" fill="#55565c" text-anchor="middle">1</text>
+<path d="M657.0 320 V297.5 q0 -4 4 -4 H696.5 q4 0 4 4 V320 Z" fill="#257de0"><title>partition 2: 774,717 rows</title></path>
+<text x="678.8" y="336" font-size="11" fill="#55565c" text-anchor="middle">2</text>
+<path d="M704.5 320 V274.2 q0 -4 4 -4 H744.0 q4 0 4 4 V320 Z" fill="#257de0"><title>partition 3: 1,454,381 rows</title></path>
+<text x="726.2" y="336" font-size="11" fill="#55565c" text-anchor="middle">3</text>
+<path d="M752.0 320 V274.4 q0 -4 4 -4 H791.5 q4 0 4 4 V320 Z" fill="#257de0"><title>partition 4: 1,449,734 rows</title></path>
+<text x="773.8" y="336" font-size="11" fill="#55565c" text-anchor="middle">4</text>
+<path d="M799.5 320 V289.7 q0 -4 4 -4 H839.0 q4 0 4 4 V320 Z" fill="#257de0"><title>partition 5: 1,001,006 rows</title></path>
+<text x="821.2" y="336" font-size="11" fill="#55565c" text-anchor="middle">5</text>
+<path d="M847.0 320 V282.1 q0 -4 4 -4 H886.5 q4 0 4 4 V320 Z" fill="#257de0"><title>partition 6: 1,223,757 rows</title></path>
+<text x="868.8" y="336" font-size="11" fill="#55565c" text-anchor="middle">6</text>
+<path d="M894.5 320 V297.5 q0 -4 4 -4 H934.0 q4 0 4 4 V320 Z" fill="#257de0"><title>partition 7: 773,706 rows</title></path>
+<text x="916.2" y="336" font-size="11" fill="#55565c" text-anchor="middle">7</text>
+<text x="726.2" y="262.2" font-size="12" font-weight="600" fill="#16161a" text-anchor="middle">1.45M</text>
+<text x="750.0" y="356" font-size="12" fill="#55565c" text-anchor="middle">shuffle partition (= one task)</text>
+</svg>

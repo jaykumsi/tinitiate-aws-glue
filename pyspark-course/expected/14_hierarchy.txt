@@ -1,0 +1,76 @@
+
+========================================================================
+1. The parent links (each follow-up encounter points to an earlier one)
+========================================================================
++---+---------+------------+
+| id|parent_id|         ref|
++---+---------+------------+
+|  1|     NULL|   Alpha-One|
+|  2|        1|    beta-Two|
+|  3|        1| Gamma-Three|
+|  4|        2|  Delta-Four|
+|  5|        2|   Echo-Five|
+|  6|        3|   ALPHA-Six|
+|  7|        3|  Zero-Seven|
+|  8|        4|Review-Eight|
+|  9|        4|   Zulu-Nine|
+| 10|        5|    Iota-Ten|
+| 11|        5|Kappa-Eleven|
+| 12|        6| Last-Twelve|
++---+---------+------------+
+
+
+========================================================================
+2. Top-down: start at the root and add one level per pass
+========================================================================
+Finished after 4 passes
++---+---------+-----+-------+-------------------------------------------------+
+|id |parent_id|level|root_id|path                                             |
++---+---------+-----+-------+-------------------------------------------------+
+|1  |NULL     |1    |1      |Alpha-One                                        |
+|2  |1        |2    |1      |Alpha-One > beta-Two                             |
+|3  |1        |2    |1      |Alpha-One > Gamma-Three                          |
+|4  |2        |3    |1      |Alpha-One > beta-Two > Delta-Four                |
+|5  |2        |3    |1      |Alpha-One > beta-Two > Echo-Five                 |
+|6  |3        |3    |1      |Alpha-One > Gamma-Three > ALPHA-Six              |
+|7  |3        |3    |1      |Alpha-One > Gamma-Three > Zero-Seven             |
+|8  |4        |4    |1      |Alpha-One > beta-Two > Delta-Four > Review-Eight |
+|9  |4        |4    |1      |Alpha-One > beta-Two > Delta-Four > Zulu-Nine    |
+|10 |5        |4    |1      |Alpha-One > beta-Two > Echo-Five > Iota-Ten      |
+|11 |5        |4    |1      |Alpha-One > beta-Two > Echo-Five > Kappa-Eleven  |
+|12 |6        |4    |1      |Alpha-One > Gamma-Three > ALPHA-Six > Last-Twelve|
++---+---------+-----+-------+-------------------------------------------------+
+
+
+========================================================================
+3. How many encounters at each level
+========================================================================
++-----+-----+
+|level|count|
++-----+-----+
+|    1|    1|
+|    2|    2|
+|    3|    4|
+|    4|    5|
++-----+-----+
+
+
+========================================================================
+4. Bottom-up: the chain of parents for encounter 12
+========================================================================
+12 (Last-Twelve) -> 6 (ALPHA-Six) -> 3 (Gamma-Three) -> 1 (Alpha-One)
+
+========================================================================
+5. Children per encounter (direct follow-ups)
+========================================================================
++---------+--------+
+|parent_id|children|
++---------+--------+
+|        1|  [2, 3]|
+|        2|  [4, 5]|
+|        3|  [6, 7]|
+|        4|  [8, 9]|
+|        5|[10, 11]|
+|        6|    [12]|
++---------+--------+
+

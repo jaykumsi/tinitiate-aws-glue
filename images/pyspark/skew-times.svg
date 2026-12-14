@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 278" width="960" height="278" font-family="Inter, Segoe UI, system-ui, sans-serif">
+<rect width="960" height="278" fill="#ffffff"/>
+<text x="40" y="30" font-size="16" font-weight="600" fill="#16161a">Same join, four ways: total job time in seconds (local[4], lower is better)</text>
+<text x="230" y="78.0" font-size="14" fill="#16161a" text-anchor="end">skewed sort-merge join</text>
+<path d="M242 56 H848.0 q4 0 4 4 V86 q0 4 -4 4 H242 Z" fill="#257de0"><title>skewed sort-merge join: 4.9s</title></path>
+<text x="860.0" y="78.0" font-size="14" font-weight="600" fill="#16161a">4.9s</text>
+<text x="230" y="126.0" font-size="14" fill="#16161a" text-anchor="end">salted join</text>
+<path d="M242 104 H711.1 q4 0 4 4 V134 q0 4 -4 4 H242 Z" fill="#257de0"><title>salted join: 3.8s</title></path>
+<text x="723.1" y="126.0" font-size="14" font-weight="600" fill="#16161a">3.8s</text>
+<text x="230" y="174.0" font-size="14" fill="#16161a" text-anchor="end">AQE skew join</text>
+<path d="M242 152 H437.2 q4 0 4 4 V182 q0 4 -4 4 H242 Z" fill="#257de0"><title>AQE skew join: 1.6s</title></path>
+<text x="449.2" y="174.0" font-size="14" font-weight="600" fill="#16161a">1.6s</text>
+<text x="230" y="222.0" font-size="14" fill="#16161a" text-anchor="end">broadcast join</text>
+<path d="M242 200 H312.7 q4 0 4 4 V230 q0 4 -4 4 H242 Z" fill="#257de0"><title>broadcast join: 0.6s</title></path>
+<text x="324.7" y="222.0" font-size="14" font-weight="600" fill="#16161a">0.6s</text>
+</svg>

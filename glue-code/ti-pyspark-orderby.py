@@ -15,13 +15,20 @@ catalog = "awsglue_data_catalog"
 database = "glue_db"
 
 # Load tables from Athena into data frames
-grouped_df = glueContext.create_dynamic_frame.from_catalog(database=database, table_name="electric_vechiles").toDF()
+grouped_df = glueContext.create_dynamic_frame.from_catalog(database=database, table_name="electric_vehicle_population_data_csv").toDF()
 
 # Group by electric vehicle column and count the occurrences
 result_df = grouped_df.groupBy("make", "model").agg(count("*").alias("count"))
 
-# Add ORDER BY clause to the DataFrame
-result_df = result_df.orderBy("count", ascending=False)
+# Order by 'count' descending and display the results
+result_df_desc = result_df.orderBy("count", ascending=False)
+print("Ordered Descending:")
+result_df_desc.show()
 
-# Show the resulting DataFrame
-result_df.show()
+# Order by 'count' ascending and display the results
+result_df_asc = result_df.orderBy("count", ascending=True)
+print("Ordered Ascending:")
+result_df_asc.show()
+
+# Log information in console
+print("Data successfully displayed in both ascending and descending order.")

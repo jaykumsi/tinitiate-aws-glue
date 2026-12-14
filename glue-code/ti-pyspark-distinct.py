@@ -1,3 +1,4 @@
+# Import necessary libraries for Spark and AWS Glue functionalities
 from pyspark.context import SparkContext
 from awsglue.context import GlueContext
 from pyspark.sql import SparkSession
@@ -16,8 +17,12 @@ database = "glue_db"
 # Load tables from Athena into data frames
 df = glueContext.create_dynamic_frame.from_catalog(database=database, table_name="purchase").toDF()
 
-# Get distinct records from DataFrame
+# Obtain distinct records from the DataFrame to remove duplicates
 distinct_df = df.distinct()
 
-# Show the resulting DataFrame
+# Display the distinct records in the console
+print("Distinct Records:")
 distinct_df.show()
+
+# Log information after displaying the distinct records
+glueContext.get_logger().info("Distinct records successfully displayed in the console.")

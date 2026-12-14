@@ -1,0 +1,109 @@
+
+========================================================================
+The two inputs
+========================================================================
+Landing doctors:
++--------+----------+-----------+
+|DoctorID|DoctorName|  Specialty|
++--------+----------+-----------+
+|       1|  Doctor 1|    General|
+|       2|  Doctor 2| Cardiology|
+|       3|  Doctor 3|    General|
+|       4|  Doctor 4|Dermatology|
+|       5|  Doctor 5|  Neurology|
++--------+----------+-----------+
+
+CDC doctors (I = insert, U = update):
++---+--------------------+--------+----------+-------------+---------------+
+| Op|            ChangeTs|DoctorID|DoctorName|LicenseNumber|      Specialty|
++---+--------------------+--------+----------+-------------+---------------+
+|  I|2025-01-15 08:40:...|       6|  Doctor 6|        LIC-6|     Pediatrics|
+|  U|2025-01-15 08:41:...|       3|  Doctor 3|        LIC-3|Family Medicine|
++---+--------------------+--------+----------+-------------+---------------+
+
+
+========================================================================
+1. union (UNION ALL): stack rows by POSITION, duplicates kept
+========================================================================
+rows: 7
+
+========================================================================
+2. union + distinct (UNION): duplicates removed across ALL columns
+========================================================================
++--------+----------+---------------+
+|DoctorID|DoctorName|      Specialty|
++--------+----------+---------------+
+|       1|  Doctor 1|        General|
+|       2|  Doctor 2|     Cardiology|
+|       3|  Doctor 3|Family Medicine|
+|       3|  Doctor 3|        General|
+|       4|  Doctor 4|    Dermatology|
+|       5|  Doctor 5|      Neurology|
+|       6|  Doctor 6|     Pediatrics|
++--------+----------+---------------+
+
+
+========================================================================
+3. unionByName: match columns by NAME (safe when the order differs)
+========================================================================
+union by position mixes up the columns:
++----------+----------+---------+
+|  DoctorID|DoctorName|Specialty|
++----------+----------+---------+
+|Pediatrics|         6| Doctor 6|
++----------+----------+---------+
+
+unionByName gets it right:
++--------+----------+----------+
+|DoctorID|DoctorName| Specialty|
++--------+----------+----------+
+|       6|  Doctor 6|Pediatrics|
++--------+----------+----------+
+
+
+========================================================================
+4. unionByName(allowMissingColumns=True): add a column that only one side has
+========================================================================
++--------+----------+---------------+---+-------------+
+|DoctorID|DoctorName|      Specialty| Op|LicenseNumber|
++--------+----------+---------------+---+-------------+
+|       1|  Doctor 1|        General|  L|         NULL|
+|       2|  Doctor 2|     Cardiology|  L|         NULL|
+|       3|  Doctor 3|        General|  L|         NULL|
+|       3|  Doctor 3|Family Medicine|  U|        LIC-3|
+|       4|  Doctor 4|    Dermatology|  L|         NULL|
+|       5|  Doctor 5|      Neurology|  L|         NULL|
+|       6|  Doctor 6|     Pediatrics|  I|        LIC-6|
++--------+----------+---------------+---+-------------+
+
+
+========================================================================
+5. intersect: doctor ids in BOTH files
+========================================================================
++--------+
+|DoctorID|
++--------+
+|       3|
++--------+
+
+
+========================================================================
+6. subtract / exceptAll: rows in landing that the CDC file does not have exactly
+========================================================================
++--------+----------+-----------+
+|DoctorID|DoctorName|  Specialty|
++--------+----------+-----------+
+|       1|  Doctor 1|    General|
+|       2|  Doctor 2| Cardiology|
+|       3|  Doctor 3|    General|
+|       4|  Doctor 4|Dermatology|
+|       5|  Doctor 5|  Neurology|
++--------+----------+-----------+
+
+Doctors the CDC file adds:
++--------+
+|DoctorID|
++--------+
+|       6|
++--------+
+

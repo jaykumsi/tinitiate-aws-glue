@@ -14,8 +14,8 @@ spark = glueContext.spark_session
 catalog = "awsglue_data_catalog"
 database = "glue_db"
 
-# Load CSV data into a DataFrame
-df = spark.read.option("header", "true").csv("s3://ti-p-data/hr-data/employee_dept/")
+# Load CSV data into a DataFrame (For local testing, ensure the CSV path is correct and accessible)
+df = spark.read.option("header", "true").csv("path_to_emp_dept.csv")  # Local CSV path
 
 # Define columns to pivot
 months = ['January', 'February', 'March']
@@ -26,9 +26,9 @@ pivot_df = df.select(
     *[col(month + "_salary").alias(month) for month in months]
 )
 
-# Show the pivoted DataFrame
-pivot_df.show()
-
+# Display the pivoted DataFrame
+print("Pivoted DataFrame:")
+pivot_df.show(truncate=False)
 
 # Unpivot the pivoted DataFrame
 unpivot_df = pivot_df.selectExpr(
@@ -36,5 +36,9 @@ unpivot_df = pivot_df.selectExpr(
     "stack(3, 'January', January, 'February', February, 'March', March) as (month, salary)"
 )
 
-# Show the unpivoted DataFrame
-unpivot_df.show()
+# Display the unpivoted DataFrame
+print("Unpivoted DataFrame:")
+unpivot_df.show(truncate=False)
+
+# Log information after displaying results
+glueContext.get_logger().info("Pivoted and unpivoted DataFrames successfully displayed in the console.")

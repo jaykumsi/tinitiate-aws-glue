@@ -1,0 +1,63 @@
+
+========================================================================
+1. NARROW transformations: no shuffle (each partition is processed on its own)
+========================================================================
+== Physical Plan ==
+*(1) Project [EncounterID#18, upper(EncounterType#21) AS t#47]
++- *(1) Filter (isnotnull(Status#22) AND (Status#22 = Open))
+   +- FileScan csv [EncounterID#18,EncounterType#21,Status#22] Batched: false, DataFilters: [isnotnull(Status#22), (Status#22 = Open)], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/home/hadoop/workspace/data/amerimed/landing/encounters.csv], PartitionFilters: [], PushedFilters: [IsNotNull(Status), EqualTo(Status,Open)], ReadSchema: struct<EncounterID:string,EncounterType:string,Status:string>
+
+
+
+========================================================================
+2. WIDE transformation: groupBy needs all rows of a key together -> Exchange = shuffle
+========================================================================
+== Physical Plan ==
+*(2) HashAggregate(keys=[DoctorID#31], functions=[count(1)], schema specialized)
++- Exchange hashpartitioning(DoctorID#31, 4), ENSURE_REQUIREMENTS, [plan_id=45]
+   +- *(1) HashAggregate(keys=[DoctorID#31], functions=[partial_count(1)], schema specialized)
+      +- FileScan csv [DoctorID#31] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/home/hadoop/workspace/data/amerimed/landing/encounters.csv], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<DoctorID:string>
+
+
+Partitions before the shuffle: 1 | after the shuffle (spark.sql.shuffle.partitions): 4
+
+========================================================================
+3. Measure it: groupBy (partial aggregation) vs repartition (full shuffle)
+========================================================================
+groupBy took 0.9s
+stage tasks shuffle write shuffle read median task slowest task  what
+    1     8       37.6 KB          0 B       0.20s        0.22s  count
+    2     4         200 B      37.6 KB       0.13s        0.13s  count
+    3     1           0 B        200 B       0.02s        0.02s  count
+
+Only ~1,000 partial sums per input partition are shuffled: Spark aggregates BEFORE the shuffle.
+
+repartition took 1.4s
+stage tasks shuffle write shuffle read median task slowest task  what
+    4     8       46.8 MB          0 B       0.65s        0.69s  save
+    5     4           0 B      46.8 MB       0.10s        0.11s  save
+
+Every one of the 4,000,000 rows crosses the shuffle: far more bytes written and read.
+
+========================================================================
+4. spark.sql.shuffle.partitions decides how many tasks read the shuffle
+========================================================================
+
+spark.sql.shuffle.partitions = 4
+stage tasks shuffle write shuffle read median task slowest task  what
+    6     8       91.1 KB          0 B       0.46s        0.48s  save
+    7     4           0 B      91.1 KB       0.09s        0.09s  save
+
+spark.sql.shuffle.partitions = 50
+stage tasks shuffle write shuffle read median task slowest task  what
+    8     8      125.5 KB          0 B       0.27s        0.30s  save
+    9    50           0 B     125.5 KB       0.01s        0.02s  save
+
+========================================================================
+5. AQE on: Spark merges small shuffle partitions after seeing their real sizes
+========================================================================
+stage tasks shuffle write shuffle read median task slowest task  what
+   10     8      125.5 KB          0 B       0.22s        0.24s  save
+   12     1           0 B     125.5 KB       0.01s        0.01s  save
+
+With AQE the reduce stage runs far fewer than 50 tasks: tiny partitions were coalesced.
