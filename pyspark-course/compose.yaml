@@ -1,0 +1,18 @@
+# AWS Glue 5.0 (Spark 3.5, Python 3.11) on your laptop.
+#   docker compose up -d                                   start the container (once)
+#   docker exec -it tini-glue spark-submit lessons/01_read_csv.py
+#   docker compose down                                    stop it when you are done
+services:
+  glue:
+    image: public.ecr.aws/glue/aws-glue-libs:5
+    container_name: tini-glue
+    entrypoint: ["sleep", "infinity"]      # keep the container running; we run jobs with docker exec
+    working_dir: /home/hadoop/workspace
+    volumes:
+      - ./:/home/hadoop/workspace          # this folder (lessons/, data/) inside the container
+    ports:
+      - "4040:4040"                        # Spark UI of the job that is running
+    environment:
+      # quiet Spark's startup logging (see log4j2.properties) so the lesson output is easy to read
+      SPARK_SUBMIT_OPTS: "-Dlog4j2.configurationFile=file:/home/hadoop/workspace/log4j2.properties"
+      PYTHONUNBUFFERED: "1"                # print() output appears immediately

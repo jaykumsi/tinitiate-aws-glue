@@ -1,0 +1,56 @@
+Views: ['doctors', 'encounters', 'medications', 'patients', 'prescriptions']
+
+========================================================================
+1. Plain SQL over a view
+========================================================================
++------+--------+
+|Region|patients|
++------+--------+
+|  East|       1|
+| North|       2|
+| South|       1|
+|  West|       1|
++------+--------+
+
+
+========================================================================
+2. CTE: name intermediate results with WITH, then use them
+========================================================================
++--------------+------+-------------+
+|   PatientName|visits|total_charges|
++--------------+------+-------------+
+|Patients Delta|     4|       530.00|
+|Patients Alpha|     3|       420.00|
+| Patients Beta|     3|       400.00|
+|Patients Gamma|     2|       350.00|
++--------------+------+-------------+
+
+
+========================================================================
+3. CTAS: CREATE TABLE ... AS SELECT writes Parquet files and registers a table
+========================================================================
++----------+-----------+----------+-------------+
+|DoctorName|  Specialty|encounters|total_charges|
++----------+-----------+----------+-------------+
+|  Doctor 1|    General|         3|       450.00|
+|  Doctor 2| Cardiology|         3|       580.00|
+|  Doctor 3|    General|         3|       320.00|
+|  Doctor 4|Dermatology|         3|       350.00|
+|  Doctor 5|  Neurology|         0|         NULL|
++----------+-----------+----------+-------------+
+
+Files written: ['part-00000-3db098d6-2317-4820-a127-9312e6349332-c000.snappy.parquet']
+In AWS Glue the same CTAS registers the table in the Glue Data Catalog, so Athena can query it.
+
+========================================================================
+4. Mix SQL and the DataFrame API: spark.sql returns a DataFrame
+========================================================================
++----------+----------+
+|DoctorName|encounters|
++----------+----------+
+|  Doctor 2|         3|
+|  Doctor 3|         3|
+|  Doctor 1|         3|
+|  Doctor 4|         3|
++----------+----------+
+

@@ -1,0 +1,71 @@
+
+========================================================================
+1. See the skew: rows per partition after hashing doctor_id into 8 partitions
+========================================================================
+Hash partitioning: rows in each shuffle partition
+  partition  0   108,234  #
+  partition  1   107,387  #
+  partition  2    99,845  #
+  partition  3 7,300,026  #######################################################
+  partition  4    89,835  #
+  partition  5   107,513  #
+  partition  6    97,709  #
+  partition  7    89,451  #
+
+========================================================================
+2. A sort-merge join on the skewed key: one task does almost everything
+========================================================================
+stage tasks shuffle write shuffle read median task slowest task  what
+    7     4       16.8 KB          0 B       0.10s        0.10s  save
+    8     8       94.9 MB          0 B       0.41s        0.44s  save
+    9     8           0 B      94.9 MB       0.47s        3.17s  save
+Total time: 4.9s
+Look at 'slowest task' vs 'median task' in the join stage: that gap IS the skew.
+
+========================================================================
+3. Fix 1 - salting: split the hot key into N sub-keys
+========================================================================
+Hash partitioning on (doctor_id, salt): rows in each shuffle partition
+  partition  0   100,298  #
+  partition  1 1,222,401  #########
+  partition  2   774,717  ######
+  partition  3 1,454,381  ###########
+  partition  4 1,449,734  ###########
+  partition  5 1,001,006  ########
+  partition  6 1,223,757  #########
+  partition  7   773,706  ######
+stage tasks shuffle write shuffle read median task slowest task  what
+   17    16      485.0 KB          0 B       0.02s        0.09s  internal job (broadcast / planning)
+   19     8       14.2 KB     485.0 KB       0.06s        0.06s  internal job (broadcast / planning)
+   20     2           0 B      14.2 KB       0.02s        0.02s  internal job (broadcast / planning)
+   22     8      109.7 MB          0 B       0.42s        0.44s  save
+   23     8           0 B     110.1 MB       0.94s        1.94s  save
+Total time: 3.8s
+The doctors table was copied 32 times (one per salt) so every sub-key still finds its doctor.
+
+========================================================================
+4. Fix 2 - AQE skew join: Spark splits the big partition for you at run time
+========================================================================
+stage tasks shuffle write shuffle read median task slowest task  what
+   24     8       94.9 MB          0 B       0.18s        0.20s  save
+   25     4       16.8 KB          0 B       0.02s        0.03s  save
+   28    15           0 B      94.9 MB       0.24s        0.35s  save
+Total time: 1.6s
+The join stage now has more tasks than 8: AQE cut the hot partition into pieces.
+
+========================================================================
+5. Fix 3 - broadcast join: send the small table to every task, no shuffle of the big table
+========================================================================
+stage tasks shuffle write shuffle read median task slowest task  what
+   29     4           0 B          0 B       0.03s        0.03s  internal job (broadcast / planning)
+   30     8           0 B          0 B       0.18s        0.27s  save
+Total time: 0.6s
+Only one stage: the 8 million encounters never cross the network.
+
+========================================================================
+Summary
+========================================================================
+  skewed sort-merge join     4.9s
+  salted join                3.8s
+  AQE skew join              1.6s
+  broadcast join             0.6s

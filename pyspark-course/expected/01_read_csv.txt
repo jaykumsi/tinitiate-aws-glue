@@ -1,0 +1,112 @@
+
+========================================================================
+1. Raw read: header row, every column is a string
+========================================================================
+root
+ |-- PatientID: string (nullable = true)
+ |-- PatientName: string (nullable = true)
+ |-- PatientNumber: string (nullable = true)
+ |-- Region: string (nullable = true)
+
++---------+---------------+-------------+------+
+|PatientID|    PatientName|PatientNumber|Region|
++---------+---------------+-------------+------+
+|        1| Patients Alpha|        PAT-1| North|
+|        2|  Patients Beta|        PAT-2| South|
+|        3| Patients Gamma|        PAT-3| North|
+|        4| Patients Delta|        PAT-4|  West|
+|        5|Patients Unused|        PAT-5|  East|
++---------+---------------+-------------+------+
+
+Rows: 5
+
+========================================================================
+2. inferSchema=True: Spark scans the file and guesses the types
+========================================================================
+root
+ |-- EncounterID: integer (nullable = true)
+ |-- PatientID: integer (nullable = true)
+ |-- EncounterReference: string (nullable = true)
+ |-- EncounterType: string (nullable = true)
+ |-- Status: string (nullable = true)
+ |-- Charge: integer (nullable = true)
+ |-- ServiceUnits: integer (nullable = true)
+ |-- EncounterDate: integer (nullable = true)
+ |-- StartedAt: timestamp (nullable = true)
+ |-- RecordedAt: timestamp (nullable = true)
+ |-- Note: string (nullable = true)
+ |-- BackupNote: string (nullable = true)
+ |-- ParentEncounterID: integer (nullable = true)
+ |-- DoctorID: integer (nullable = true)
+
+
+========================================================================
+3. Explicit schema: you decide the types (faster, and no surprises)
+========================================================================
+root
+ |-- EncounterID: integer (nullable = true)
+ |-- PatientID: integer (nullable = true)
+ |-- EncounterReference: string (nullable = true)
+ |-- EncounterType: string (nullable = true)
+ |-- Status: string (nullable = true)
+ |-- Charge: decimal(12,2) (nullable = true)
+ |-- ServiceUnits: integer (nullable = true)
+ |-- EncounterDate: string (nullable = true)
+ |-- StartedAt: string (nullable = true)
+ |-- RecordedAt: string (nullable = true)
+ |-- Note: string (nullable = true)
+ |-- BackupNote: string (nullable = true)
+ |-- ParentEncounterID: integer (nullable = true)
+ |-- DoctorID: integer (nullable = true)
+
++-----------+---------+------------------+-------------+-------+------+--------+
+|EncounterID|PatientID|EncounterReference|EncounterType| Status|Charge|DoctorID|
++-----------+---------+------------------+-------------+-------+------+--------+
+|          1|        1|       Alpha-One  |            A|   Open|100.00|       1|
+|          2|        1|          beta-Two|            B| Closed|200.00|       2|
+|          3|        2|      Gamma-Three |            C|Pending|200.00|       3|
+|          4|        2|        Delta-Four|            A|   Open|  NULL|       4|
+|          5|        3|         Echo-Five|            B| Closed| 50.00|       1|
+|          6|        3|         ALPHA-Six|            C|Pending|300.00|       2|
+|          7|        4|        Zero-Seven|            A|   Open|  0.00|       3|
+|          8|        4|      Review-Eight|            B| Closed|150.00|       4|
+|          9|        4|         Zulu-Nine|            C|Pending|300.00|       1|
+|         10|        4|          Iota-Ten|            A|   Open| 80.00|       2|
+|         11|        1|      Kappa-Eleven|            B| Closed|120.00|       3|
+|         12|        2|       Last-Twelve|            C|Pending|200.00|       4|
++-----------+---------+------------------+-------------+-------+------+--------+
+
+
+========================================================================
+4. Messy values are kept as they are: spaces and mixed case
+========================================================================
++----------------------------+------------+
+|encounter_type_with_brackets| description|
++----------------------------+------------+
+|                        [a ]|office visit|
+|                         [B]|   Follow-up|
+|                         [b]|   follow-up|
+|                         [c]|  TELEHEALTH|
+|                        [D ]|  Home visit|
++----------------------------+------------+
+
+
+========================================================================
+5. The Glue way: a DynamicFrame from files
+========================================================================
+root
+|-- DoctorID: string
+|-- DoctorName: string
+|-- LicenseNumber: string
+|-- Specialty: string
+
++--------+----------+-------------+-----------+
+|DoctorID|DoctorName|LicenseNumber|  Specialty|
++--------+----------+-------------+-----------+
+|       1|  Doctor 1|        LIC-1|    General|
+|       2|  Doctor 2|        LIC-2| Cardiology|
+|       3|  Doctor 3|        LIC-3|    General|
+|       4|  Doctor 4|        LIC-4|Dermatology|
+|       5|  Doctor 5|        LIC-5|  Neurology|
++--------+----------+-------------+-----------+
+

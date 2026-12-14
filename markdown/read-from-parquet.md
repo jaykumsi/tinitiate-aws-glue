@@ -17,7 +17,7 @@ This document describes the methods for reading Parquet data into AWS Glue, util
 - Cralwers: Method 2 : "customer_billing_parquet", "customer_billing_parquet_snappy"
 
 ## PySpark Scripts:
-### Method 1: [Read from S3](../glue-code/ti-pyspark-read-from-parquet.py)
+### Method 1: [Read from S3](../glue-code/ti-pyspark-read-from-parquet-s3.py)
 ### Method 2: [Read from Data Catalog](../glue-code/ti-pyspark-read-from-parquet-crawler.py)
 ## Method 1 
 ### Main Operations

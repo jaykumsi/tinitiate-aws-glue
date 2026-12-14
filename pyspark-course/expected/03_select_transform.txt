@@ -1,0 +1,89 @@
+
+========================================================================
+1. select + alias: pick columns and rename them to snake_case
+========================================================================
++------------+-------------------+-------+
+|encounter_id|encounter_reference| status|
++------------+-------------------+-------+
+|           1|        Alpha-One  |   Open|
+|           2|           beta-Two| Closed|
+|           3|       Gamma-Three |Pending|
+|           4|         Delta-Four|   Open|
+|           5|          Echo-Five| Closed|
++------------+-------------------+-------+
+only showing top 5 rows
+
+
+========================================================================
+2. withColumn: clean the text (trim spaces, fix case)
+========================================================================
++---------------+---------------+----------+------------+
+|raw_reference  |reference_clean|type_clean|status_clean|
++---------------+---------------+----------+------------+
+|[  Alpha-One  ]|Alpha-one      |A         |Open        |
+|[beta-Two]     |Beta-two       |B         |Closed      |
+|[Gamma-Three ] |Gamma-three    |C         |Pending     |
+|[ Delta-Four]  |Delta-four     |A         |Open        |
+|[Echo-Five]    |Echo-five      |B         |Closed      |
+|[ALPHA-Six]    |Alpha-six      |C         |Pending     |
+|[Zero-Seven]   |Zero-seven     |A         |Open        |
+|[Review-Eight] |Review-eight   |B         |Closed      |
+|[Zulu-Nine]    |Zulu-nine      |C         |Pending     |
+|[Iota-Ten]     |Iota-ten       |A         |Open        |
+|[Kappa-Eleven] |Kappa-eleven   |B         |Closed      |
+|[Last-Twelve]  |Last-twelve    |C         |Pending     |
++---------------+---------------+----------+------------+
+
+
+========================================================================
+3. cast: strings to numbers, and a calculated column
+========================================================================
++-----------+------+-------------+---------------+
+|EncounterID|charge|service_units|charge_per_unit|
++-----------+------+-------------+---------------+
+|          1|100.00|            1|         100.00|
+|          2|200.00|            2|         100.00|
+|          3|200.00|            3|          66.67|
+|          4|  NULL|            4|           NULL|
+|          5| 50.00|            1|          50.00|
+|          6|300.00|            2|         150.00|
+|          7|  0.00|            3|           0.00|
+|          8|150.00|            4|          37.50|
+|          9|300.00|            1|         300.00|
+|         10| 80.00|            2|          40.00|
+|         11|120.00|            3|          40.00|
+|         12|200.00|            4|          50.00|
++-----------+------+-------------+---------------+
+
+
+========================================================================
+4. selectExpr: the same thing written as SQL expressions
+========================================================================
++------------+---------------+----------+
+|encounter_id|reference_words|raw_length|
++------------+---------------+----------+
+|           1|      Alpha One|        13|
+|           2|       beta Two|         8|
+|           3|    Gamma Three|        12|
+|           4|     Delta Four|        11|
+|           5|      Echo Five|         9|
++------------+---------------+----------+
+only showing top 5 rows
+
+
+========================================================================
+5. drop and withColumnRenamed
+========================================================================
+root
+ |-- encounter_id: string (nullable = true)
+ |-- PatientID: string (nullable = true)
+ |-- EncounterReference: string (nullable = true)
+ |-- EncounterType: string (nullable = true)
+ |-- Status: string (nullable = true)
+ |-- Charge: string (nullable = true)
+ |-- ServiceUnits: string (nullable = true)
+ |-- EncounterDate: string (nullable = true)
+ |-- StartedAt: string (nullable = true)
+ |-- ParentEncounterID: string (nullable = true)
+ |-- DoctorID: string (nullable = true)
+

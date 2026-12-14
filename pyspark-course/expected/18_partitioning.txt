@@ -1,0 +1,38 @@
+
+========================================================================
+1. In-memory partitions: the unit of parallel work (one task each)
+========================================================================
+As read from one small CSV               partitions=1   rows per partition=[12]
+repartition(4)  (full shuffle, even)     partitions=4   rows per partition=[3, 3, 3, 3]
+repartition(4, encounter_month)          partitions=4   rows per partition=[2, 6, 4, 0]
+coalesce(2)     (merge, no shuffle)      partitions=2   rows per partition=[6, 6]
+
+========================================================================
+2. partitionBy on write: one folder per value
+========================================================================
+  encounter_month=2024-01/  1 file(s)
+  encounter_month=2024-02/  1 file(s)
+  encounter_month=2024-03/  1 file(s)
+  encounter_month=2024-11/  1 file(s)
+  encounter_month=2024-12/  1 file(s)
+  encounter_month=2025-01/  1 file(s)
+
+========================================================================
+3. Partition pruning: a filter on the partition column reads only matching folders
+========================================================================
++------------+------+---------------+
+|encounter_id|charge|encounter_month|
++------------+------+---------------+
+|           5| 50.00|        2024-02|
+|           6|300.00|        2024-02|
+|           7|  0.00|        2024-02|
++------------+------+---------------+
+
+PartitionFilters: [isnotnull(encounter_month#74), (encounter_month#74 = 2024-02)]
+Files actually read: 1 of 6
+
+========================================================================
+4. Too many small files: repartition by the partition column before writing
+========================================================================
+repartition(8) then partitionBy        : 12 files
+repartition('encounter_month') first   : 6 files (one per month)

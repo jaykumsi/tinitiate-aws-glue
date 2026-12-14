@@ -1,0 +1,106 @@
+
+========================================================================
+1. Read a CSV as a DynamicFrame (Glue's own frame type)
+========================================================================
+Rows: 12
+root
+|-- EncounterID: string
+|-- PatientID: string
+|-- EncounterReference: string
+|-- EncounterType: string
+|-- Status: string
+|-- Charge: string
+|-- ServiceUnits: string
+|-- EncounterDate: string
+|-- StartedAt: string
+|-- RecordedAt: string
+|-- Note: string
+|-- BackupNote: string
+|-- ParentEncounterID: string
+|-- DoctorID: string
+
+
+========================================================================
+2. ApplyMapping: rename, choose and type columns in one step
+========================================================================
+root
+|-- encounter_id: int
+|-- patient_id: int
+|-- status: string
+|-- charge: decimal
+|-- encounter_date_raw: string
+
++------------+----------+-------+------+------------------+
+|encounter_id|patient_id| status|charge|encounter_date_raw|
++------------+----------+-------+------+------------------+
+|           1|         1|   Open|100.00|          20240101|
+|           2|         1| Closed|200.00|          20240102|
+|           3|         2|Pending|200.00|          20240102|
+|           4|         2|   Open|  NULL|          20240103|
+|           5|         3| Closed| 50.00|          20240201|
+|           6|         3|Pending|300.00|          20240210|
+|           7|         4|   Open|  0.00|          20240229|
+|           8|         4| Closed|150.00|          20240301|
+|           9|         4|Pending|300.00|          20240310|
+|          10|         4|   Open| 80.00|          20241103|
+|          11|         1| Closed|120.00|          20241231|
+|          12|         2|Pending|200.00|          20250101|
++------------+----------+-------+------+------------------+
+
+
+========================================================================
+3. Filter: keep rows with a Python function
+========================================================================
++------+----------+------------+------------------+-------+
+|charge|patient_id|encounter_id|encounter_date_raw| status|
++------+----------+------------+------------------+-------+
+|200.00|         2|           3|          20240102|Pending|
+|300.00|         3|           6|          20240210|Pending|
+|300.00|         4|           9|          20240310|Pending|
+|200.00|         2|          12|          20250101|Pending|
++------+----------+------------+------------------+-------+
+
+
+========================================================================
+4. Choice types: the same field arrives as a number in one record and text in another
+========================================================================
+root
+|-- encounter_id: int
+|-- charge: choice
+|    |-- int
+|    |-- string
+
+
+========================================================================
+5. ResolveChoice: decide what to do with the choice
+========================================================================
+cast:double  -> one numeric column
++------------+------+
+|encounter_id|charge|
++------------+------+
+|           1| 100.0|
+|           2| 200.5|
+|           3|  NULL|
++------------+------+
+
+make_cols    -> one column per type
++------------+----------+-------------+
+|encounter_id|charge_int|charge_string|
++------------+----------+-------------+
+|           1|       100|         NULL|
+|           2|      NULL|       200.50|
+|           3|      NULL|         NULL|
++------------+----------+-------------+
+
+
+========================================================================
+6. DropNullFields + toDF / fromDF: move between DynamicFrame and DataFrame
+========================================================================
+Fields before: ['encounter_id', 'patient_id', 'status', 'charge', 'encounter_date_raw', 'unused']
+null_fields ['unused']
+Fields after DropNullFields: ['encounter_id', 'patient_id', 'status', 'charge', 'encounter_date_raw']
+
+========================================================================
+7. Write with the Glue writer
+========================================================================
+Parquet files: ['part-00000-2bdada11-8c53-463e-ab17-eed685748db8-c000.snappy.parquet', 'part-00000-557773fb-3bc4-4afe-9658-101584bf29da-c000.snappy.parquet', 'part-00000-96387e69-6648-49f1-b4ce-953eecd01e16-c000.snappy.parquet', 'part-00000-e8df29b8-7d15-4df4-95f1-d92cd90f5085-c000.snappy.parquet']

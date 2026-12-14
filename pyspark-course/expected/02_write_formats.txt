@@ -1,0 +1,47 @@
+
+========================================================================
+1. Write the same 5 rows in four formats (mode overwrite = safe to rerun)
+========================================================================
+  csv/part-00000-fd501189-af3d-4c83-8f1f-934ac4d701a7-c000.csv    186 bytes
+  csv_gz/part-00000-78ab5f70-25ac-4746-a379-27d8a623235d-c000.csv.gz    132 bytes
+  json/part-00000-079d034f-c7e4-47dc-b0b0-e071cd0346d0-c000.json    448 bytes
+  parquet/part-00000-14afc0ec-b125-4ea0-adb9-5a45610d80e1-c000.snappy.parquet   1374 bytes
+  parquet_by_region/Region=East/part-00000-112f5ddd-4c58-4d17-82a7-ea35ff9a7dc7.c000.snappy.parquet   1061 bytes
+  parquet_by_region/Region=North/part-00000-112f5ddd-4c58-4d17-82a7-ea35ff9a7dc7.c000.snappy.parquet   1026 bytes
+  parquet_by_region/Region=South/part-00000-112f5ddd-4c58-4d17-82a7-ea35ff9a7dc7.c000.snappy.parquet   1047 bytes
+  parquet_by_region/Region=West/part-00000-112f5ddd-4c58-4d17-82a7-ea35ff9a7dc7.c000.snappy.parquet   1054 bytes
+
+========================================================================
+2. What NDJSON looks like inside
+========================================================================
+{"PatientID":"1","PatientName":"Patients Alpha","PatientNumber":"PAT-1","Region":"North"}
+{"PatientID":"2","PatientName":"Patients Beta","PatientNumber":"PAT-2","Region":"South"}
+{"PatientID":"3","PatientName":"Patients Gamma","PatientNumber":"PAT-3","Region":"North"}
+{"PatientID":"4","PatientName":"Patients Delta","PatientNumber":"PAT-4","Region":"West"}
+{"PatientID":"5","PatientName":"Patients Unused","PatientNumber":"PAT-5","Region":"East"}
+
+
+========================================================================
+3. Read them back
+========================================================================
+CSV     : 5 rows
+CSV gz  : 5 rows (gzip is detected from .gz)
+JSON    : 5 rows
+Parquet : 5 rows
+Parquet partitioned: the Region folder name comes back as a column
+root
+ |-- PatientID: string (nullable = true)
+ |-- PatientName: string (nullable = true)
+ |-- PatientNumber: string (nullable = true)
+ |-- Region: string (nullable = true)
+
++---------+---------------+-------------+------+
+|PatientID|    PatientName|PatientNumber|Region|
++---------+---------------+-------------+------+
+|        1| Patients Alpha|        PAT-1| North|
+|        2|  Patients Beta|        PAT-2| South|
+|        3| Patients Gamma|        PAT-3| North|
+|        4| Patients Delta|        PAT-4|  West|
+|        5|Patients Unused|        PAT-5|  East|
++---------+---------------+-------------+------+
+

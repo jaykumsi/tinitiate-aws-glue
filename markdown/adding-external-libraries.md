@@ -56,7 +56,7 @@ Through AWS CLI:
 aws s3 cp pdf_generator.zip s3://ti-author-data/External-Libraries-Data/pdf_generator.zip
 ```
 ### Step 3: Configure the Glue job: Add the S3 path to the --extra-py-files parameter in your job setup.
-Refer to the script [Adding libraries through Console.py](../glue-code/external-libraries-extra-py-files) for importing from pdf_generator create_pdf package we uploaded in to S3 bucket. As pdf_generator is a custom package we are importing in from S3. Here’s how you can do this:
+Refer to the script [Adding libraries through Console.py](../glue-code/external-libraries-extra-py-files.py) for importing from pdf_generator create_pdf package we uploaded in to S3 bucket. As pdf_generator is a custom package we are importing in from S3. Here’s how you can do this:
 
 Here we can add the dependent library to the Glue in 2 ways, one from  using --additional-python-modules as in Method 1 or we can also use the .whl files uploaded in 
 S3. Lets discuss both ways.
